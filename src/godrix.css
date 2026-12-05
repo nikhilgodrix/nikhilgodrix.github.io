@@ -1,0 +1,82 @@
+/* godrixmobility.com skin for the portfolio ("Version A": navy, pale steel-blue, coral only on buttons
+   and headline accents, Mona Sans headings). The site already loads Mona Sans and Martian Mono.
+   At build time scripts/build-godrix.mjs also maps the Interceptor kit's fixed colours to this palette
+   and scopes every .pf- rule under .pfg, so nothing here leaks into the rest of the site. */
+
+[data-gx-theme="interceptor"].pfg {
+  --gx-font-display: "Mona Sans", system-ui, sans-serif;
+  --gx-font-body: "Mona Sans", system-ui, sans-serif;
+  --gx-heading-font: "Mona Sans", system-ui, sans-serif;
+  --gx-label-font: "Mona Sans", system-ui, sans-serif;
+  --gx-label-weight: 600;
+  --gx-label-size: 0.72rem;
+  --gx-label-tracking: 0.03em;
+  --gx-bg: #0B2A55;
+  --gx-surface: #08214A;
+  --gx-surface-2: #12345F;
+  --gx-ink: #F4EFE6;
+  --gx-ink-muted: #A9B0B8;
+  --gx-line: #1D416F;
+  --gx-line-strong: #3B5F8F;
+  --gx-accent: #9CC1EE;
+  --gx-accent-ink: #071D3D;
+  --gx-accent-soft: #1A3D6B;
+  --gx-btn-font: "Mona Sans", system-ui, sans-serif;
+  --gx-btn-size: 0.95rem;
+  --gx-btn-transform: none;
+  --gx-btn-bg: #FF5B2E;
+  --gx-btn-ink: #FFFFFF;
+  --gx-btn-hover-bg: #F4EFE6;
+  --gx-btn-hover-ink: #0B2A55;
+  background: transparent;
+  background-image: none;
+  color: var(--gx-ink);
+  font-family: var(--gx-font-body);
+  font-size: 17px;
+  overflow-x: clip;
+}
+
+/* Headings follow the site: Mona Sans 800, wide, tight. Sizes tuned for the wider face. */
+.pfg .pf-hero__title, .pfg .pf-shead__t, .pfg .pf-proj__name, .pfg .pf-contact__t, .pfg .pf-svc__name, .pfg .pf-proc__steps h3, .pfg .pf-more__n {
+  font-family: "Mona Sans", system-ui, sans-serif; font-weight: 800 !important; font-stretch: 125%; letter-spacing: -0.035em; text-transform: none;
+}
+.pfg .pf-hero { background: #071D3D; padding-top: 150px; }
+.pfg .pf-hero__title { font-size: clamp(2.6rem, 6.6vw, 6.2rem); line-height: 0.98; }
+.pfg .pf-shead__t { font-size: clamp(1.9rem, 3.8vw, 3.2rem); line-height: 1.04; }
+.pfg .pf-proj__name { font-size: clamp(2.1rem, 4.4vw, 4rem); line-height: 1; }
+.pfg .pf-contact__t { font-size: clamp(2.6rem, 6.6vw, 6.2rem); line-height: 0.98; }
+.pfg .pf-svc__name { font-size: clamp(1.25rem, 2vw, 1.7rem); line-height: 1.1; }
+.pfg .pf-proc__steps h3 { font-size: 1.35rem; }
+.pfg .pf-more__n { font-size: 1.05rem; }
+.pfg .pf-fill { font-weight: 600; font-stretch: 112%; letter-spacing: -0.03em; }
+.pfg .pf-dot { color: #FF5B2E; }
+.pfg p { font-size: inherit; }
+.pfg .pf-lead, .pfg .pf-proj__sum, .pfg .pf-svc__d, .pfg .pf-more__w, .pfg .pf-contact__plate p { font-size: 1rem; }
+
+/* Buttons: coral fill, Mona Sans, as on the rest of the site. */
+.pfg .ick-btn { font-family: "Mona Sans", system-ui, sans-serif; font-weight: 600; text-transform: none; letter-spacing: 0; border-radius: 2px; }
+.pfg .ick-btn.ick-btn--primary { background: #FF5B2E; border-color: #FF5B2E; color: #FFFFFF; }
+.pfg .ick-btn.ick-btn--primary:hover { background: #F4EFE6; border-color: #F4EFE6; color: #0B2A55; }
+.pfg .ick-btn.ick-btn--outline { background: transparent; border-color: #3B5F8F; color: #F4EFE6; }
+.pfg .ick-btn.ick-btn--outline:hover { border-color: #FF5B2E; color: #FF5B2E; }
+.pfg .ick-btn .ick-btn__a { color: inherit; }
+
+/* Light band, like .sec.alt on the site. */
+.pfg .pf-sec--light {
+  background: #DDE6F1; color: #0B2A55;
+  --gx-ink: #0B2A55; --gx-ink-muted: rgba(11, 42, 85, 0.72); --gx-line: rgba(11, 42, 85, 0.16);
+  --gx-line-strong: rgba(11, 42, 85, 0.4); --gx-surface-2: #CFDBEA; --gx-accent: #C8401A;
+}
+.pfg .pf-sec--light .pf-svc__link { color: #0B2A55; }
+.pfg .pf-sec--light .pf-svc__link:hover { color: #C8401A; }
+
+.pfg .pf-contact { background: #071D3D; }
+.pfg .pf-sec { border-top-color: var(--gx-line); }
+.pfg a { color: inherit; }
+.pfg .pf-actions a, .pfg .pf-contact__links a, .pfg .pf-more a, .pfg .pf-proj__link a { text-decoration: none; }
+
+.pfg .pf-mailrow { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--gx-space-4); margin-top: var(--gx-space-6); }
+.pfg .pf-mailrow .pf-contact__mail { margin-top: 0; }
+
+.pfg .pf-proj__spec .ic-spec__big { font-size: clamp(1.35rem, 1.9vw, 1.75rem); font-stretch: 100%; font-weight: 600; letter-spacing: -0.02em; overflow-wrap: normal; word-break: normal; hyphens: none; }
+.pfg .pf-sec--light .icx-lab, .pfg .pf-sec--light .icx-lab.is-acc { color: #0B2A55; }

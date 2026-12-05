@@ -1,0 +1,10 @@
+/* Standalone site only: page-level rules. Layout lives in layout.css. */
+
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; }
+.gx-theme-root { min-height: 100vh; overflow-x: clip; }
+a { color: inherit; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
