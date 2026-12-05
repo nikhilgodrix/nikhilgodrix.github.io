@@ -10,7 +10,7 @@
     "build:godrix": "tsc --noEmit && node scripts/build-godrix.mjs \"../Godrix Website\""
   },
   "dependencies": {
-    "godrix-ui": "^0.2.0",
+    "godrix-ui": "file:../Component Library",
     "motion": "^12.43.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"

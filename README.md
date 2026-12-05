@@ -1,6 +1,10 @@
 # Nikhil Teltumbade · Portfolio
 
-Personal portfolio site built with [`godrix-ui`](https://www.npmjs.com/package/godrix-ui) (Interceptor theme), React and Vite.
+Personal portfolio site built with `godrix-ui` (Interceptor theme), React and Vite.
+
+`godrix-ui` is private: it is installed from the sibling folder `../Component Library` (`file:` dependency; `.npmrc` sets `install-links=true` so it is copied, not linked). Run `npm install` again after changing the library.
+
+**Deploying:** GitHub can't install the private library, so build here and commit `dist/`: `npm run build`, then commit and push. The workflow publishes `dist/` as it is.
 
 ```bash
 npm install
