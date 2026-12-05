@@ -4,7 +4,7 @@ Personal portfolio site built with `godrix-ui` (Interceptor theme), React and Vi
 
 `godrix-ui` is private: it is installed from the sibling folder `../Component Library` (`file:` dependency; `.npmrc` sets `install-links=true` so it is copied, not linked). Run `npm install` again after changing the library.
 
-**Deploying:** GitHub can't install the private library, so build here and commit `dist/`: `npm run build`, then commit and push. The workflow publishes `dist/` as it is.
+**Deploying:** GitHub can't install the private library, so build here: `npm run build` copies the finished site to the repo root (`index.html`, `assets/`). Commit and push; Pages serves it as it is. The source page is `app.html` (dev server: http://localhost:5190).
 
 ```bash
 npm install

@@ -1,5 +1,5 @@
-# Publishes the prebuilt site in dist/ to GitHub Pages (https://nikhilgodrix.github.io) on every push to main.
-# godrix-ui is private, so the site is built on your PC (npm run build) and dist/ is committed.
+# Publishes the prebuilt site (index.html + assets/ in the repo root) to GitHub Pages on every push to main.
+# godrix-ui is private, so the site is built on your PC: `npm run build` copies it to the root; commit and push.
 name: Deploy to GitHub Pages
 
 on:
@@ -24,7 +24,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: .
 
   deploy:
     needs: build
