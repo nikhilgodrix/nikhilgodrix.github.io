@@ -36,9 +36,11 @@ function FillStatement({ text, accent }: { text: string; accent: string[] }) {
   );
 }
 
-function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
+/** Fades its content in once. Use as="li" inside <ol>/<ul> so lists stay valid (no <div> between list and item). */
+function Reveal({ children, delay = 0, className, as = "div" }: { children: ReactNode; delay?: number; className?: string; as?: "div" | "li" }) {
+  const Tag = as === "li" ? motion.li : motion.div;
   return (
-    <motion.div
+    <Tag
       className={className}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -46,7 +48,7 @@ function Reveal({ children, delay = 0, className }: { children: ReactNode; delay
       transition={{ duration: 0.6, ease: EASE, delay }}
     >
       {children}
-    </motion.div>
+    </Tag>
   );
 }
 
@@ -219,13 +221,11 @@ function Services({ site }: { site: Site }) {
           note={<>Delivered through <a href={person.company} className="pf-inline">Godrix</a>, for clients anywhere in the world.</>} />
         <ol className="pf-svc">
           {services.map((s, i) => (
-            <Reveal key={s.name} delay={i * 0.05}>
-              <li className="pf-svc__row">
+            <Reveal as="li" key={s.name} delay={i * 0.05} className="pf-svc__row">
                 <span className="pf-svc__i">{pad(i + 1)}</span>
                 <span className="pf-svc__name">{s.name}</span>
                 <span className="pf-svc__d">{s.detail}</span>
                 <span className="pf-svc__from">{s.from}</span>
-              </li>
             </Reveal>
           ))}
         </ol>
@@ -242,13 +242,11 @@ function ServicesGodrix() {
           note="Every project starts with a free 30-minute audit. You get a fixed quote before anything is built." />
         <ol className="pf-svc">
           {servicesGodrix.map((s, i) => (
-            <Reveal key={s.name} delay={i * 0.05}>
-              <li className="pf-svc__row">
+            <Reveal as="li" key={s.name} delay={i * 0.05} className="pf-svc__row">
                 <span className="pf-svc__i">{pad(i + 1)}</span>
                 <span className="pf-svc__name">{s.name}</span>
                 <span className="pf-svc__d">{s.detail}</span>
                 <a className="pf-svc__from pf-svc__link" href={s.href}>{s.cta} →</a>
-              </li>
             </Reveal>
           ))}
         </ol>
@@ -265,9 +263,7 @@ function Process() {
         <div className="pf-proc">
           <ol className="pf-proc__steps">
             {process.map((s, i) => (
-              <Reveal key={s.step} delay={i * 0.06}>
-                <li><IcIdx n={i + 1} /><div><h3>{s.step}</h3><p>{s.text}</p></div></li>
-              </Reveal>
+              <Reveal as="li" key={s.step} delay={i * 0.06}><IcIdx n={i + 1} /><div><h3>{s.step}</h3><p>{s.text}</p></div></Reveal>
             ))}
           </ol>
           <Reveal delay={0.2} className="pf-proc__log">

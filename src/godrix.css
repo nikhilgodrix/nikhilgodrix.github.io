@@ -69,6 +69,7 @@
 }
 .pfg .pf-sec--light .pf-svc__link { color: #0B2A55; }
 .pfg .pf-sec--light .pf-svc__link:hover { color: #C8401A; }
+.pfg .pf-sec--light .pf-svc__i { color: #A8350F; } /* coral numbers on steel-blue: darker for 4.5:1 contrast */
 
 .pfg .pf-contact { background: #071D3D; }
 .pfg .pf-sec { border-top-color: var(--gx-line); }
